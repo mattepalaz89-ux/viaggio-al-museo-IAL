@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Viaggio al Museo | IAL Toscana Massa</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sand: '#F8F6F1',
+            stoneBorder: '#E5E0D5',
+            terracotta: {
+              DEFAULT: '#B85032',
+              dark: '#963E25',
+              light: '#FCEEE9'
+            },
+            sage: {
+              DEFAULT: '#2E5A44',
+              light: '#EAF2EE'
+            },
+            transit: {
+              DEFAULT: '#1E4E79',
+              dark: '#163B5C',
+              light: '#EBF3FA'
+            }
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F8F6F1;
+      color: #1E293B;
+      font-family: 'Inter', sans-serif;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Transizione morbida tra schede autonome */
+    .tab-panel {
+      animation: panelFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes panelFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Nasconde spinner nativi sugli input numerici */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .tab-panel {
+        display: block !important;
+        margin-bottom: 24px;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-orange-200 selection:text-orange-950 pb-24 md:pb-12">
+
+  <!-- =====================================================================
+       HEADER DESKTOP & TOP BAR
+  ====================================================================== -->
+  <header class="sticky top-0 z-40 bg-[#F8F6F1]/95 backdrop-blur-md border-b border-[#E5E0D5]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+      
+      <!-- Brand: Titolo & Sottotitolo -->
+      <button type="button" onclick="switchTab('panoramica')" class="flex items-center gap-3 text-left cursor-pointer group min-w-0">
+        <span class="w-10 h-10 rounded-xl bg-[#B85032] text-white flex items-center justify-center shadow-xs group-hover:bg-[#963E25] transition-colors shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M4 18h16M6 18V9m4 9V9m4 9V9m4 9V9M3 9l9-6 9 6H3z" />
+          </svg>
+        </span>
+        <div class="min-w-0">
+          <span class="block font-display font-extrabold text-base sm:text-lg text-slate-900 leading-tight truncate">
+            Viaggio al Museo
+          </span>
+          <span class="block text-[11px] sm:text-xs font-bold text-[#B85032] truncate">
+            IAL Toscana Massa • Classe B.Est (3° anno)
+          </span>
+        </div>
+      </button>
+
+      <!-- Navigazione Desktop (4 Schede Autonome) -->
+      <nav aria-label="Navigazione principale" class="hidden md:flex items-center gap-1 bg-white p-1 rounded-2xl border border-[#E5E0D5] shadow-xs shrink-0">
+        <button type="button" data-tab-btn="panoramica" onclick="switchTab('panoramica')" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer">
+          Panoramica
+        </button>
+        <button type="button" data-tab-btn="viaggio" onclick="switchTab('viaggio')" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer">
+          Viaggio &amp; Maps
+        </button>
+        <button type="button" data-tab-btn="museo" onclick="switchTab('museo')" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer">
+          Museo (~4h)
+        </button>
+        <button type="button" data-tab-btn="segreteria" onclick="switchTab('segreteria')" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer">
+          Segreteria &amp; Costi
+        </button>
+      </nav>
+
+      <!-- Azione Stampa -->
+      <button type="button" onclick="window.print()" title="Stampa scheda" class="no-print inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 border border-[#E5E0D5] text-slate-700 text-xs font-bold shadow-xs transition cursor-pointer shrink-0">
+        <svg class="w-4 h-4 text-[#B85032]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2m-12 0h12v4H6v-4z" />
+        </svg>
+        <span class="hidden sm:inline">Stampa</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       CONTENITORE PRINCIPALE (4 SCHEDE AUTONOME)
+  ====================================================================== -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 pt-5 sm:pt-7">
+
+    <!-- ===================================================================
+         SCHEDA 1: PANORAMICA
+    ==================================================================== -->
+    <section id="panel-panoramica" class="tab-panel space-y-5">
+      
+      <!-- Card Principale con Foto Reale Palazzo Tori Massoni -->
+      <div class="bg-white rounded-3xl border border-[#E5E0D5] shadow-xs overflow-hidden">
+        <div class="relative h-56 sm:h-72 bg-stone-200 overflow-hidden">
+          
+          <!-- Immagine Reale Palazzo Tori Massoni con catena di fallback Wikimedia Commons -->
+          <img
+            id="museum-hero-img"
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Camaiore,_palazzo_Tori-Massoni.jpg?width=1200"
+            data-fallback-step="0"
+            onerror="handleMuseumImgFallback(this)"
+            alt="Palazzo Tori Massoni - Civico Museo Archeologico di Camaiore"
+            class="w-full h-full object-cover object-center transition-opacity duration-300"
+          />
+
+          <!-- Fallback grafico vettoriale (visibile solo se nessuna immagine esterna è raggiungibile) -->
+          <div id="museum-svg-fallback" class="hidden absolute inset-0 bg-gradient-to-br from-amber-50 via-stone-100 to-orange-50 flex items-center justify-center">
+            <svg viewBox="0 0 560 260" class="w-full h-full object-cover" role="img" aria-label="Palazzo Tori Massoni - Civico Museo Archeologico di Camaiore">
+              <defs>
+                <linearGradient id="skyBg" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#E0F2FE" />
+                  <stop offset="100%" stop-color="#FEF3C7" />
+                </linearGradient>
+                <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FAF3E8" />
+                  <stop offset="100%" stop-color="#EADAC2" />
+                </linearGradient>
+              </defs>
+              <rect width="560" height="260" fill="url(#skyBg)" />
+              <path d="M0 185 Q 130 105, 270 165 T 560 135 L 560 260 L 0 260 Z" fill="#D4E2D4" opacity="0.75" />
+              <polygon points="95,58 465,58 452,40 108,40" fill="#B85032" />
+              <rect x="92" y="58" width="376" height="7" rx="2" fill="#7C2D12" />
+              <rect x="104" y="65" width="352" height="165" fill="url(#wallGrad)" stroke="#C8B69E" stroke-width="1.5" />
+              <rect x="102" y="114" width="356" height="4" fill="#C4B094" />
+              <rect x="102" y="168" width="356" height="4" fill="#C4B094" />
+              <g fill="#475569" stroke="#9A8468" stroke-width="1.8">
+                <rect x="138" y="78" width="22" height="28" rx="2" />
+                <rect x="202" y="78" width="22" height="28" rx="2" />
+                <rect x="269" y="78" width="22" height="28" rx="2" />
+                <rect x="336" y="78" width="22" height="28" rx="2" />
+                <rect x="400" y="78" width="22" height="28" rx="2" />
+              </g>
+              <g fill="#334155" stroke="#9A8468" stroke-width="1.8">
+                <path d="M138 160 V135 A11 11 0 0 1 160 135 V160 Z" />
+                <path d="M202 160 V135 A11 11 0 0 1 224 135 V160 Z" />
+                <path d="M269 160 V135 A11 11 0 0 1 291 135 V160 Z" />
+                <path d="M336 160 V135 A11 11 0 0 1 358 135 V160 Z" />
+                <path d="M400 160 V135 A11 11 0 0 1 422 135 V160 Z" />
+              </g>
+              <path d="M258 230 V196 A22 22 0 0 1 302 196 V230 Z" fill="#7C2D12" stroke="#A89378" stroke-width="3.5" />
+              <rect x="0" y="230" width="560" height="30" fill="#DDD6C8" />
+            </svg>
+          </div>
+
+          <!-- Sfumatura inferiore per leggibilità badge -->
+          <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/65 via-black/25 to-transparent pointer-events-none"></div>
+
+          <!-- Badge Luogo + Controllo Cambia Foto -->
+          <div class="absolute bottom-3 inset-x-4 z-20 flex items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-full bg-slate-900/85 backdrop-blur-xs text-white text-[11px] font-bold tracking-wide">
+              Palazzo Tori Massoni • Piazza Francigena, Camaiore
+            </span>
+
+            <div class="no-print flex items-center gap-1.5">
+              <button id="reset-photo-btn" type="button" onclick="resetMuseumPhoto()" class="hidden px-2.5 py-1 rounded-full bg-white/95 text-slate-800 text-[11px] font-bold shadow-xs cursor-pointer">
+                Ripristina
+              </button>
+              <label for="museum-photo-input" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 hover:bg-white text-slate-900 text-[11px] font-bold shadow-xs cursor-pointer transition">
+                <svg class="w-3.5 h-3.5 text-[#B85032]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span>Cambia foto</span>
+              </label>
+              <input id="museum-photo-input" type="file" accept="image/*" class="hidden" onchange="handleMuseumPhotoUpload(event)" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Intestazione Hero: Titolo, Sottotitolo, Badge Data e Meta -->
+        <div class="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#B85032] text-white text-xs font-extrabold tracking-wide shadow-2xs">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                14 Gennaio 2027
+              </span>
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#FCEEE9] text-[#B85032] text-xs font-extrabold">
+                IAL Toscana Massa • Classe B.Est (3° anno)
+              </span>
+            </div>
+
+            <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+              Viaggio al Museo
+            </h1>
+            <p class="text-sm font-bold text-slate-600">
+              Civico Museo Archeologico di Camaiore
+            </p>
+          </div>
+
+          <button type="button" onclick="switchTab('viaggio')" class="no-print self-start sm:self-center inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-[#1E4E79] hover:bg-[#163B5C] text-white text-xs font-extrabold shadow-xs transition cursor-pointer shrink-0">
+            <span>Orari &amp; Maps</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Card KPI Essenziali Cliccabili -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        
+        <!-- KPI 1: Data & Orario -->
+        <div onclick="switchTab('viaggio')" class="bg-white rounded-3xl p-5 border border-[#E5E0D5] shadow-xs flex items-center gap-4 hover:border-[#1E4E79]/50 transition cursor-pointer">
+          <div class="w-12 h-12 rounded-2xl bg-[#EBF3FA] text-[#1E4E79] flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div>
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Data &amp; Orario</span>
+            <span class="block font-display text-lg font-extrabold text-slate-900">14 Gen 2027 • 08:20 – 13:43</span>
+            <span class="block text-xs font-medium text-slate-500 mt-0.5">Massa Centro A/R • Treno + Bus</span>
+          </div>
+        </div>
+
+        <!-- KPI 2: Attività Museo -->
+        <div onclick="switchTab('museo')" class="bg-white rounded-3xl p-5 border border-[#E5E0D5] shadow-xs flex items-center gap-4 hover:border-[#2E5A44]/50 transition cursor-pointer">
+          <div class="w-12 h-12 rounded-2xl bg-[#EAF2EE] text-[#2E5A44] flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+            </svg>
+          </div>
+          <div>
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Attività Museo</span>
+            <span class="block font-display text-lg font-extrabold text-slate-900">~4 Ore (09:10 – 12:45)</span>
+            <span class="block text-xs font-medium text-slate-500 mt-0.5">Visita Guidata + Laboratorio</span>
+          </div>
+        </div>
+
+        <!-- KPI 3: Partecipanti -->
+        <div onclick="switchTab('segreteria')" class="bg-white rounded-3xl p-5 border border-[#E5E0D5] shadow-xs flex items-center gap-4 hover:border-[#B85032]/50 transition cursor-pointer">
+          <div class="w-12 h-12 rounded-2xl bg-[#FCEEE9] text-[#B85032] flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <div>
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Partecipanti</span>
+            <span class="block font-display text-lg font-extrabold text-slate-900">9 Studenti + 2 Accompagnatori</span>
+            <span class="block text-xs font-medium text-slate-500 mt-0.5">Tutor M. Palazzi • Prof.ssa L. Baldini</span>
+          </div>
+        </div>
+
+        <!-- KPI 4: Quota Studente -->
+        <div onclick="switchTab('segreteria')" class="bg-white rounded-3xl p-5 border border-[#E5E0D5] shadow-xs flex items-center gap-4 hover:border-amber-500/50 transition cursor-pointer">
+          <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.121 15.536c-1.171 1.952-3.07 1.952-4.242 0-1.172-1.953-1.172-5.119 0-7.072 1.171-1.952 3.07-1.952 4.242 0M8 10.5h4m-4 3h4m9-1.5a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div>
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Quota Studente</span>
+            <span class="block font-display text-lg font-extrabold text-slate-900">17,00 € (Tutto incluso)</span>
+            <span class="block text-xs font-medium text-slate-500 mt-0.5">7€ Museo + 6€ Treno + 4€ Bus</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SCHEDA 2: VIAGGIO & MAPS (CON ORARI ALTERNATIVI)
+    ==================================================================== -->
+    <section id="panel-viaggio" class="tab-panel hidden space-y-5">
+      
+      <!-- Intestazione & Controlli Vista (Andata / Ritorno / Entrambi) -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 border border-[#E5E0D5] shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#1E4E79]">14 Gennaio 2027 • Mezzi Pubblici</span>
+          <h2 class="font-display text-xl font-extrabold text-slate-900">Orari &amp; Coincidenze</h2>
+        </div>
+
+        <!-- Switch Rapido -->
+        <div class="grid grid-cols-3 p-1 rounded-2xl bg-[#F8F6F1] border border-[#E5E0D5] w-full sm:w-auto">
+          <button type="button" id="btn-leg-andata" onclick="switchTravelLeg('andata')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer bg-[#1E4E79] text-white shadow-xs">
+            ANDATA
+          </button>
+          <button type="button" id="btn-leg-ritorno" onclick="switchTravelLeg('ritorno')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer text-slate-600 hover:text-slate-900">
+            RITORNO
+          </button>
+          <button type="button" id="btn-leg-entrambi" onclick="switchTravelLeg('entrambi')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer text-slate-600 hover:text-slate-900">
+            ENTRAMBI
+          </button>
+        </div>
+      </div>
+
+      <!-- ===================== TRATTA ANDATA ===================== -->
+      <div id="leg-andata" class="bg-white rounded-3xl p-6 sm:p-7 border border-[#E5E0D5] shadow-xs space-y-6">
+        <div class="flex items-center justify-between pb-3 border-b border-[#E5E0D5]">
+          <span class="inline-flex items-center gap-2 font-display font-extrabold text-base text-[#1E4E79]">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#1E4E79]"></span>
+            ANDATA • Massa Centro &rarr; Camaiore
+          </span>
+          <span class="px-3 py-1 rounded-full bg-[#EBF3FA] text-[#1E4E79] text-xs font-extrabold">
+            08:20 – 09:10
+          </span>
+        </div>
+
+        <ol class="relative border-l-2 border-[#1E4E79]/25 ml-4 space-y-5">
+          
+          <!-- Step 1: Treno Andata + Orari Alternativi -->
+          <li class="ml-6 relative">
+            <span class="absolute -left-[37px] top-0.5 w-8 h-8 rounded-full bg-[#1E4E79] text-white flex items-center justify-center ring-4 ring-white">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h8m-8 4h8m-6 4h.01M14 15h.01M6 3h12a2 2 0 012 2v11a3 3 0 01-3 3H7a3 3 0 01-3-3V5a2 2 0 012-2zm1 16l-2 2m12-2l2 2" /></svg>
+            </span>
+            <div class="p-4 rounded-2xl bg-[#EBF3FA]/65 border border-[#1E4E79]/15 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#1E4E79]">Treno</span>
+                  <h3 class="font-display font-extrabold text-slate-900 text-base">Massa Centro &rarr; Camaiore Lido</h3>
+                </div>
+                <span class="px-3 py-1.5 rounded-xl bg-[#1E4E79] text-white font-display font-extrabold text-sm shadow-2xs">
+                  08:20 – 08:34
+                </span>
+              </div>
+
+              <!-- Badge Orari Alternativi Treno Andata -->
+              <div class="pt-2.5 border-t border-[#1E4E79]/15 flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wide text-amber-800">
+                  <svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                  Alternative partenza:
+                </span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-amber-100 border border-amber-300 text-amber-950 font-display font-extrabold text-xs">
+                  07:49
+                </span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-amber-100 border border-amber-300 text-amber-950 font-display font-extrabold text-xs">
+                  08:53
+                </span>
+              </div>
+            </div>
+          </li>
+
+          <!-- Step 2: A piedi -->
+          <li class="ml-6 relative flex items-center justify-between gap-3 py-1">
+            <span class="absolute -left-[37px] w-8 h-8 rounded-full bg-amber-500 text-white flex items-center justify-center ring-4 ring-white">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 5a2 2 0 11-4 0 2 2 0 014 0zM9 20l2-6 3 2v4m-5-9l2-2 3 1 2 2" /></svg>
+            </span>
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700">A piedi</span>
+              <h3 class="font-display font-bold text-slate-900 text-sm sm:text-base">Camaiore Lido &rarr; Via Italica</h3>
+            </div>
+            <span class="px-3 py-1 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 font-display font-extrabold text-xs sm:text-sm shrink-0">
+              5 min
+            </span>
+          </li>
+
+          <!-- Step 3: Bus Andata + Orari Alternativi -->
+          <li class="ml-6 relative">
+            <span class="absolute -left-[37px] top-0.5 w-8 h-8 rounded-full bg-sky-700 text-white flex items-center justify-center ring-4 ring-white">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 11h14M5 6h14a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2zm2 12v2m10-2v2M7 14h.01M17 14h.01" /></svg>
+            </span>
+            <div class="p-4 rounded-2xl bg-sky-50/75 border border-sky-200/80 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-700">Bus</span>
+                  <h3 class="font-display font-extrabold text-slate-900 text-base">Via Italica &rarr; P.zza Romboni</h3>
+                </div>
+                <span class="px-3 py-1.5 rounded-xl bg-sky-700 text-white font-display font-extrabold text-sm shadow-2xs">
+                  08:51 – 09:06
+                </span>
+              </div>
+
+              <!-- Badge Orari Alternativi Bus Andata -->
+              <div class="pt-2.5 border-t border-sky-200/80 flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wide text-amber-800">
+                  <svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                  Alternative partenza:
+                </span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-amber-100 border border-amber-300 text-amber-950 font-display font-extrabold text-xs">
+                  09:01
+                </span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-amber-100 border border-amber-300 text-amber-950 font-display font-extrabold text-xs">
+                  09:05
+                </span>
+              </div>
+            </div>
+          </li>
+
+          <!-- Step 4: A piedi arrivo -->
+          <li class="ml-6 relative flex items-center justify-between gap-3 py-1">
+            <span class="absolute -left-[37px] w-8 h-8 rounded-full bg-[#2E5A44] text-white flex items-center justify-center ring-4 ring-white">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+            </span>
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#2E5A44]">A piedi • Arrivo</span>
+              <h3 class="font-display font-bold text-slate-900 text-sm sm:text-base">P.zza Romboni &rarr; Civico Museo Archeologico</h3>
+            </div>
+            <span class="px-3 py-1 rounded-xl bg-[#EAF2EE] border border-[#2E5A44]/20 text-[#2E5A44] font-display font-extrabold text-xs sm:text-sm shrink-0">
+              3 min
+            </span>
+          </li>
+
+        </ol>
+
+        <div class="pt-2">
+          <a href="https://www.google.com/maps/dir/?api=1&origin=Stazione+Massa+Centro&destination=Civico+Museo+Archeologico+di+Camaiore&travelmode=transit" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-2xl bg-[#1E4E79] hover:bg-[#163B5C] text-white text-sm font-extrabold shadow-xs transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
+            <span>Apri Percorso Andata su Google Maps</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- ===================== TRATTA RITORNO ===================== -->
+      <div id="leg-ritorno" class="hidden bg-white rounded-3xl p-6 sm:p-7 border border-[#E5E0D5] shadow-xs space-y-6">
+        <div class="flex items-center justify-between pb-3 border-b border-[#E5E0D5]">
+          <span class="inline-flex items-center gap-2 font-display font-extrabold text-base text-slate-900">
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-900"></span>
+            RITORNO • Camaiore &rarr; Massa Centro
+          </span>
+          <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-900 text-xs font-extrabold">
+            12:45 – 13:43
+          </span>
+        </div>
+
+        <ol class="relative border-l-2 border-slate-300 ml-4 space-y-5">
+          
+          <!-- Step 1: A piedi uscita -->
+          <li class="ml-6 relative flex items-center justify-between gap-3 py-1">
+            <span class="absolute -left-[37px] w-8 h-8 rounded-full bg-[#2E5A44] text-white flex items-center justify-center ring-4 ring-white">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 5a2 2 0 11-4 0 2 2 0 014 0zM9 20l2-6 3 2v4m-5-9l2-2 3 1 2 2" /></svg>
+            </span>
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#2E5A44]">Uscita Museo • A piedi</span>
+              <h3 class="font-display font-bold text-slate-900 text-sm sm:text-base">Museo &rarr; P.zza Romboni</h3>
+            </div>
+            <span class="px-3 py-1 rounded-xl bg-[#EAF2EE] border border-[#2E5A44]/20 text-[#2E5A44] font-display font-extrabold text-xs sm:text-sm shrink-0">
+              3 min
+            </span>
+          </li>
+
+          <!-- Step 2: Bus Ritorno + Orari Alternativi -->
+          <li class="ml-6 relative">
+            <span class="absolute -left-[37px] top-0.5 w-8 h-8 rounded-full bg-sky-700 text-white flex items-center justify-center ring-4 ring-white">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 11h14M5 6h14a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2zm2 12v2m10-2v2M7 14h.01M17 14h.01" /></svg>
+            </span>
+            <div class="p-4 rounded-2xl bg-sky-50/75 border border-sky-200/80 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-700">Bus</span>
+                  <h3 class="font-display font-extrabold text-slate-900 text-base">P.zza Romboni &rarr; Via Italica</h3>
+                </div>
+                <span class="px-3 py-1.5 rounded-xl bg-sky-700 text-white font-display font-extrabold text-sm shadow-2xs">
+                  12:50 – 13:05
+                </span>
+              </div>
+
+              <!-- Badge Orari Alternativi Bus Ritorno -->
+              <div class="pt-2.5 border-t border-sky-200/80 flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wide text-amber-800">
+                  <svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                  Alternative partenza:
+                </span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-amber-100 border border-amber-300 text-amber-950 font-display font-extrabold text-xs">
+                  12:31
+                </span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-amber-100 border border-amber-300 text-amber-950 font-display font-extrabold text-xs">
+                  13:10
+                </span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-amber-100 border border-amber-300 text-amber-950 font-display font-extrabold text-xs">
+                  13:15
+                </span>
+              </div>
+            </div>
+          </li>
+
+          <!-- Step 3: A piedi -->
+          <li class="ml-6 relative flex items-center justify-between gap-3 py-1">
+            <span class="absolute -left-[37px] w-8 h-8 rounded-full bg-amber-500 text-white flex items-center justify-center ring-4 ring-white">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 5a2 2 0 11-4 0 2 2 0 014 0zM9 20l2-6 3 2v4m-5-9l2-2 3 1 2 2" /></svg>
+            </span>
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700">A piedi</span>
+              <h3 class="font-display font-bold text-slate-900 text-sm sm:text-base">Via Italica &rarr; Stazione Camaiore Lido</h3>
+            </div>
+            <span class="px-3 py-1 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 font-display font-extrabold text-xs sm:text-sm shrink-0">
+              5 min
+            </span>
+          </li>
+
+          <!-- Step 4: Treno Ritorno + Orari Alternativi -->
+          <li class="ml-6 relative">
+            <span class="absolute -left-[37px] top-0.5 w-8 h-8 rounded-full bg-[#1E4E79] text-white flex items-center justify-center ring-4 ring-white">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h8m-8 4h8m-6 4h.01M14 15h.01M6 3h12a2 2 0 012 2v11a3 3 0 01-3 3H7a3 3 0 01-3-3V5a2 2 0 012-2zm1 16l-2 2m12-2l2 2" /></svg>
+            </span>
+            <div class="p-4 rounded-2xl bg-[#EBF3FA]/65 border border-[#1E4E79]/15 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#1E4E79]">Treno</span>
+                  <h3 class="font-display font-extrabold text-slate-900 text-base">Camaiore Lido &rarr; Massa Centro</h3>
+                </div>
+                <span class="px-3 py-1.5 rounded-xl bg-[#1E4E79] text-white font-display font-extrabold text-sm shadow-2xs">
+                  13:28 – 13:43
+                </span>
+              </div>
+
+              <!-- Badge Orari Alternativi Treno Ritorno -->
+              <div class="pt-2.5 border-t border-[#1E4E79]/15 flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wide text-amber-800">
+                  <svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                  Alternative partenza:
+                </span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-amber-100 border border-amber-300 text-amber-950 font-display font-extrabold text-xs">
+                  13:00
+                </span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-amber-100 border border-amber-300 text-amber-950 font-display font-extrabold text-xs">
+                  14:09
+                </span>
+              </div>
+            </div>
+          </li>
+
+        </ol>
+
+        <div class="pt-2">
+          <a href="https://www.google.com/maps/dir/?api=1&origin=Civico+Museo+Archeologico+di+Camaiore&destination=Stazione+Massa+Centro&travelmode=transit" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-extrabold shadow-xs transition">
+            <svg class="w-5 h-5 text-blue-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
+            <span>Apri Percorso Ritorno su Google Maps</span>
+          </a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================
+         SCHEDA 3: MUSEO (~4h)
+    ==================================================================== -->
+    <section id="panel-museo" class="tab-panel hidden space-y-5">
+      
+      <!-- Intestazione Sintetica Permanenza -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-[#E5E0D5] shadow-xs flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-[#EAF2EE] text-[#2E5A44] flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div>
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">14 Gennaio 2027 • Permanenza</span>
+            <h2 class="font-display text-lg sm:text-xl font-extrabold text-slate-900">09:10 – 12:45 <span class="text-[#2E5A44]">(~4 ore complessive)</span></h2>
+          </div>
+        </div>
+        <span class="px-3.5 py-1.5 rounded-full bg-[#EAF2EE] text-[#2E5A44] text-xs font-extrabold">
+          2 Attività Didattiche
+        </span>
+      </div>
+
+      <!-- 2 Card Visive Pulite -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        
+        <!-- Card 1: Visita Guidata -->
+        <article class="bg-white rounded-3xl p-6 sm:p-7 border border-[#E5E0D5] shadow-xs flex flex-col justify-between gap-6">
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-[#EAF2EE] text-[#2E5A44] text-xs font-extrabold uppercase tracking-wider">
+                Visita Guidata
+              </span>
+              <span class="font-display font-extrabold text-xs text-slate-700 bg-slate-100 px-3 py-1 rounded-xl">
+                2,00 € ingresso + 2,00 € visita
+              </span>
+            </div>
+
+            <div class="w-14 h-14 rounded-2xl bg-[#2E5A44] text-white flex items-center justify-center shadow-xs">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
+
+            <h3 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">
+              Materiali, innovazioni e tecnologie
+            </h3>
+          </div>
+
+          <div class="pt-4 border-t border-[#E5E0D5] flex items-center justify-between">
+            <span class="inline-flex items-center gap-2 text-xs font-bold text-[#2E5A44]">
+              <span class="w-2 h-2 rounded-full bg-[#2E5A44]"></span>
+              Percorso tematico nelle sale
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 2: Esperienza Laboratoriale -->
+        <article class="bg-white rounded-3xl p-6 sm:p-7 border border-[#E5E0D5] shadow-xs flex flex-col justify-between gap-6">
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-[#FCEEE9] text-[#B85032] text-xs font-extrabold uppercase tracking-wider">
+                Esperienza Laboratoriale
+              </span>
+              <span class="font-display font-extrabold text-xs text-slate-700 bg-slate-100 px-3 py-1 rounded-xl">
+                3,00 € laboratorio
+              </span>
+            </div>
+
+            <div class="w-14 h-14 rounded-2xl bg-[#B85032] text-white flex items-center justify-center shadow-xs">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4" />
+              </svg>
+            </div>
+
+            <h3 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">
+              Sigilli e simboli
+            </h3>
+          </div>
+
+          <div class="pt-4 border-t border-[#E5E0D5] flex items-center justify-between">
+            <span class="inline-flex items-center gap-2 text-xs font-bold text-[#B85032]">
+              <span class="w-2 h-2 rounded-full bg-[#B85032]"></span>
+              Attività pratica
+            </span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SCHEDA 4: SEGRETERIA & COSTI
+    ==================================================================== -->
+    <section id="panel-segreteria" class="tab-panel hidden space-y-5">
+      
+      <!-- Tabella Tariffe Unitarie Sintetica -->
+      <div class="bg-white rounded-3xl border border-[#E5E0D5] shadow-xs overflow-hidden">
+        <div class="px-6 py-4 border-b border-[#E5E0D5] bg-[#F8F6F1] flex items-center justify-between">
+          <h2 class="font-display text-lg font-extrabold text-slate-900">Tariffe Unitarie</h2>
+          <span class="text-xs font-bold text-slate-500">14 Gennaio 2027</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-[#E5E0D5] text-[11px] font-extrabold uppercase tracking-wider text-slate-400 bg-slate-50/60">
+                <th class="py-3 px-6">Voce</th>
+                <th class="py-3 px-4 text-right">Studenti</th>
+                <th class="py-3 px-6 text-right">Accompagnatori</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#E5E0D5]">
+              <tr>
+                <td class="py-3 px-6 font-medium text-slate-800">Ingresso Museo</td>
+                <td class="py-3 px-4 text-right font-semibold text-slate-900">2,00 €</td>
+                <td class="py-3 px-6 text-right font-semibold text-[#2E5A44]">Gratuito</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-6 font-medium text-slate-800">Visita Guidata</td>
+                <td class="py-3 px-4 text-right font-semibold text-slate-900">2,00 €</td>
+                <td class="py-3 px-6 text-right font-semibold text-[#2E5A44]">Gratuito</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-6 font-medium text-slate-800">Laboratorio</td>
+                <td class="py-3 px-4 text-right font-semibold text-slate-900">3,00 €</td>
+                <td class="py-3 px-6 text-right font-semibold text-[#2E5A44]">Gratuito</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-6 font-medium text-slate-800">Treno A/R <span class="text-xs text-slate-400">(3€ + 3€)</span></td>
+                <td class="py-3 px-4 text-right font-semibold text-slate-900">6,00 €</td>
+                <td class="py-3 px-6 text-right font-semibold text-slate-900">6,00 €</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-6 font-medium text-slate-800">Bus A/R <span class="text-xs text-slate-400">(2€ + 2€)</span></td>
+                <td class="py-3 px-4 text-right font-semibold text-slate-900">4,00 €</td>
+                <td class="py-3 px-6 text-right font-semibold text-slate-900">4,00 €</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr class="bg-[#FCEEE9] border-t-2 border-[#B85032]/30 font-display font-extrabold">
+                <td class="py-3.5 px-6 text-slate-900">TOTALE PRO-CAPITE</td>
+                <td class="py-3.5 px-4 text-right text-base text-[#B85032]">17,00 €</td>
+                <td class="py-3.5 px-6 text-right text-base text-slate-800">10,00 €</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- Calcolatore Interattivo Conteggio Presenze Effettive -->
+      <div class="bg-white rounded-3xl p-6 sm:p-7 border border-[#E5E0D5] shadow-xs space-y-6">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#B85032]">Segreteria IAL Toscana Massa</span>
+            <h3 class="font-display text-xl font-extrabold text-slate-900">Conteggio Presenze Effettive</h3>
+          </div>
+          <button type="button" onclick="resetCalculator()" class="no-print text-xs font-bold text-slate-400 hover:text-[#B85032] transition cursor-pointer">
+            Ripristina (9+2)
+          </button>
+        </div>
+
+        <!-- Stepper Controls (- / +) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          
+          <!-- Stepper Studenti (range 0–30) -->
+          <div class="p-4 rounded-2xl bg-[#F8F6F1] border border-[#E5E0D5] flex items-center justify-between">
+            <div>
+              <label for="calc-students" class="block font-display font-bold text-sm text-slate-900">Studenti presenti</label>
+              <span class="text-xs text-slate-500">17,00 € cad.</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="stepCounter('calc-students', -1, 0, 30)" aria-label="Riduci studenti" class="w-9 h-9 rounded-xl bg-white border border-[#E5E0D5] hover:border-[#B85032] text-slate-800 font-extrabold text-lg flex items-center justify-center shadow-2xs active:scale-95 transition cursor-pointer">
+                −
+              </button>
+              <input id="calc-students" type="number" min="0" max="30" value="9" oninput="updateSegreteriaCalc()" class="w-12 h-9 text-center font-display font-extrabold text-base text-slate-900 bg-white border border-[#E5E0D5] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#B85032]" />
+              <button type="button" onclick="stepCounter('calc-students', 1, 0, 30)" aria-label="Aumenta studenti" class="w-9 h-9 rounded-xl bg-white border border-[#E5E0D5] hover:border-[#B85032] text-slate-800 font-extrabold text-lg flex items-center justify-center shadow-2xs active:scale-95 transition cursor-pointer">
+                +
+              </button>
+            </div>
+          </div>
+
+          <!-- Stepper Accompagnatori (range 0–10) -->
+          <div class="p-4 rounded-2xl bg-[#F8F6F1] border border-[#E5E0D5] flex items-center justify-between">
+            <div>
+              <label for="calc-teachers" class="block font-display font-bold text-sm text-slate-900">Accompagnatori presenti</label>
+              <span class="text-xs text-slate-500">Museo gratis • 10,00 € trasp.</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="stepCounter('calc-teachers', -1, 0, 10)" aria-label="Riduci accompagnatori" class="w-9 h-9 rounded-xl bg-white border border-[#E5E0D5] hover:border-[#B85032] text-slate-800 font-extrabold text-lg flex items-center justify-center shadow-2xs active:scale-95 transition cursor-pointer">
+                −
+              </button>
+              <input id="calc-teachers" type="number" min="0" max="10" value="2" oninput="updateSegreteriaCalc()" class="w-12 h-9 text-center font-display font-extrabold text-base text-slate-900 bg-white border border-[#E5E0D5] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#B85032]" />
+              <button type="button" onclick="stepCounter('calc-teachers', 1, 0, 10)" aria-label="Aumenta accompagnatori" class="w-9 h-9 rounded-xl bg-white border border-[#E5E0D5] hover:border-[#B85032] text-slate-800 font-extrabold text-lg flex items-center justify-center shadow-2xs active:scale-95 transition cursor-pointer">
+                +
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Toggle Rapido Trasporti Accompagnatori -->
+        <label class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-[#EBF3FA]/70 border border-[#1E4E79]/20 cursor-pointer select-none">
+          <span class="text-xs sm:text-sm font-bold text-slate-800">
+            Trasporti accompagnatori a carico scuola (inclusi nel conteggio)
+          </span>
+          <input id="calc-teachers-transport" type="checkbox" checked onchange="updateSegreteriaCalc()" class="w-5 h-5 accent-[#1E4E79] rounded cursor-pointer shrink-0" />
+        </label>
+
+        <!-- 3 Centri di Spesa Live -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="p-4 rounded-2xl bg-[#EAF2EE] border border-[#2E5A44]/20">
+            <span class="block text-[11px] font-bold text-[#2E5A44] uppercase tracking-wide">Totale Museo</span>
+            <span class="block font-display text-xl font-extrabold text-slate-900 mt-1" id="out-museum">63,00 €</span>
+            <span class="block text-[11px] text-slate-600 mt-0.5" id="sub-museum">7,00 € × 9 studenti</span>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-[#EBF3FA] border border-[#1E4E79]/20">
+            <span class="block text-[11px] font-bold text-[#1E4E79] uppercase tracking-wide">Totale Treni A/R</span>
+            <span class="block font-display text-xl font-extrabold text-slate-900 mt-1" id="out-train">66,00 €</span>
+            <span class="block text-[11px] text-slate-600 mt-0.5" id="sub-train">6,00 € × 11 persone</span>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200/80">
+            <span class="block text-[11px] font-bold text-sky-800 uppercase tracking-wide">Totale Bus A/R</span>
+            <span class="block font-display text-xl font-extrabold text-slate-900 mt-1" id="out-bus">44,00 €</span>
+            <span class="block text-[11px] text-slate-600 mt-0.5" id="sub-bus">4,00 € × 11 persone</span>
+          </div>
+        </div>
+
+        <!-- Totale Complessivo + Subtotale Trasparente + Copia Segreteria -->
+        <div class="rounded-2xl bg-slate-900 text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="block text-xs font-bold uppercase tracking-wider text-slate-400">Totale Complessivo</span>
+            <span class="font-display text-3xl font-extrabold text-white tracking-tight" id="out-grand-total">173,00 €</span>
+            <span class="block text-xs font-medium text-slate-300 mt-1" id="out-breakdown">
+              153,00 € quota studenti + 20,00 € trasporti docenti
+            </span>
+          </div>
+
+          <button id="copy-summary-btn" type="button" onclick="copySecretariatSummary()" class="no-print inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#B85032] hover:bg-[#963E25] text-white text-xs sm:text-sm font-extrabold shadow-xs active:scale-95 transition cursor-pointer shrink-0">
+            <svg id="copy-icon-default" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+            </svg>
+            <svg id="copy-icon-done" class="hidden w-4 h-4 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span id="copy-btn-label">Copia riepilogo per segreteria</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       BOTTOM APP-BAR MOBILE (4 SCHEDE AUTONOME)
+  ====================================================================== -->
+  <nav aria-label="Navigazione inferiore mobile" class="md:hidden no-print fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-t border-[#E5E0D5] px-2 py-1.5 shadow-lg">
+    <div class="grid grid-cols-4 gap-1">
+      <button type="button" data-tab-btn="panoramica" onclick="switchTab('panoramica')" class="nav-mobile-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition cursor-pointer">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+        <span>Panoramica</span>
+      </button>
+
+      <button type="button" data-tab-btn="viaggio" onclick="switchTab('viaggio')" class="nav-mobile-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition cursor-pointer">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
+        <span>Viaggio</span>
+      </button>
+
+      <button type="button" data-tab-btn="museo" onclick="switchTab('museo')" class="nav-mobile-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition cursor-pointer">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M4 18h16M6 18V9m4 9V9m4 9V9m4 9V9M3 9l9-6 9 6H3z" /></svg>
+        <span>Museo (~4h)</span>
+      </button>
+
+      <button type="button" data-tab-btn="segreteria" onclick="switchTab('segreteria')" class="nav-mobile-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition cursor-pointer">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
+        <span>Costi</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Toast di conferma copia -->
+  <div id="copy-toast" role="status" class="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-50 hidden items-center gap-2 px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs font-bold shadow-xl border border-slate-700">
+    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+    <span>Copiato negli appunti!</span>
+  </div>
+
+  <!-- =====================================================================
+       SCRIPT APPLICAZIONE
+  ====================================================================== -->
+  <script>
+    const TABS = ['panoramica', 'viaggio', 'museo', 'segreteria'];
+
+    const MUSEUM_PHOTO_URLS = [
+      'https://commons.wikimedia.org/wiki/Special:FilePath/Camaiore,_palazzo_Tori-Massoni.jpg?width=1200',
+      'https://commons.wikimedia.org/wiki/Special:FilePath/Palazzo_Tori_Massoni_-_Camaiore.jpg?width=1200',
+      'https://commons.wikimedia.org/wiki/Special:FilePath/Camaiore_-_Palazzo_Tori.jpg?width=1200'
+    ];
+
+    /**
+     * Catena automatica di fallback per l'immagine reale del Palazzo Tori Massoni
+     */
+    function handleMuseumImgFallback(imgEl) {
+      let step = parseInt(imgEl.getAttribute('data-fallback-step') || '0', 10) + 1;
+      imgEl.setAttribute('data-fallback-step', String(step));
+
+      if (step < MUSEUM_PHOTO_URLS.length) {
+        imgEl.src = MUSEUM_PHOTO_URLS[step];
+      } else {
+        imgEl.classList.add('hidden');
+        const svgFallback = document.getElementById('museum-svg-fallback');
+        if (svgFallback) svgFallback.classList.remove('hidden');
+      }
+    }
+
+    /**
+     * Formatta un numero in Euro con virgola italiana (es. 173,00 €)
+     */
+    function formatEuroIT(val) {
+      return val.toFixed(2).replace('.', ',') + ' €';
+    }
+
+    /**
+     * Cambia la scheda attiva (4 sezioni autonome)
+     */
+    function switchTab(targetTab) {
+      if (!TABS.includes(targetTab)) return;
+
+      TABS.forEach(tab => {
+        const panel = document.getElementById('panel-' + tab);
+        if (panel) {
+          if (tab === targetTab) {
+            panel.classList.remove('hidden');
+          } else {
+            panel.classList.add('hidden');
+          }
+        }
+      });
+
+      // Aggiorna pillole Desktop
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-tab-btn') === targetTab;
+        if (isCurrent) {
+          btn.className = 'nav-pill px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer bg-[#B85032] text-white shadow-xs';
+        } else {
+          btn.className = 'nav-pill px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer text-slate-600 hover:text-slate-900 hover:bg-[#F8F6F1]';
+        }
+      });
+
+      // Aggiorna app-bar Mobile
+      document.querySelectorAll('.nav-mobile-btn').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-tab-btn') === targetTab;
+        if (isCurrent) {
+          btn.className = 'nav-mobile-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-extrabold transition cursor-pointer bg-[#FCEEE9] text-[#B85032]';
+        } else {
+          btn.className = 'nav-mobile-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition cursor-pointer text-slate-500 hover:text-slate-900';
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * Switch Andata / Ritorno / Entrambi nella scheda Viaggio & Maps
+     */
+    function switchTravelLeg(mode) {
+      const andataBox = document.getElementById('leg-andata');
+      const ritornoBox = document.getElementById('leg-ritorno');
+      const btnAndata = document.getElementById('btn-leg-andata');
+      const btnRitorno = document.getElementById('btn-leg-ritorno');
+      const btnEntrambi = document.getElementById('btn-leg-entrambi');
+
+      const inactiveClass = 'px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer text-slate-600 hover:text-slate-900';
+
+      btnAndata.className = inactiveClass;
+      btnRitorno.className = inactiveClass;
+      btnEntrambi.className = inactiveClass;
+
+      if (mode === 'andata') {
+        andataBox.classList.remove('hidden');
+        ritornoBox.classList.add('hidden');
+        btnAndata.className = 'px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer bg-[#1E4E79] text-white shadow-xs';
+      } else if (mode === 'ritorno') {
+        andataBox.classList.add('hidden');
+        ritornoBox.classList.remove('hidden');
+        btnRitorno.className = 'px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer bg-slate-900 text-white shadow-xs';
+      } else {
+        andataBox.classList.remove('hidden');
+        ritornoBox.classList.remove('hidden');
+        btnEntrambi.className = 'px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer bg-[#B85032] text-white shadow-xs';
+      }
+    }
+
+    /**
+     * Incrementa/Decrementa i contatori stepper della segreteria
+     */
+    function stepCounter(inputId, delta, min, max) {
+      const input = document.getElementById(inputId);
+      const current = parseInt(input.value, 10) || 0;
+      const next = Math.min(max, Math.max(min, current + delta));
+      input.value = next;
+      updateSegreteriaCalc();
+    }
+
+    /**
+     * Aggiorna in tempo reale tutti i totali del calcolatore segreteria
+     */
+    function updateSegreteriaCalc() {
+      const studentsEl = document.getElementById('calc-students');
+      const teachersEl = document.getElementById('calc-teachers');
+      const includeTeachersTransport = document.getElementById('calc-teachers-transport').checked;
+
+      let students = parseInt(studentsEl.value, 10);
+      if (isNaN(students) || students < 0) students = 0;
+      if (students > 30) students = 30;
+
+      let teachers = parseInt(teachersEl.value, 10);
+      if (isNaN(teachers) || teachers < 0) teachers = 0;
+      if (teachers > 10) teachers = 10;
+
+      // Tariffe unitarie
+      const museumPerStudent = 7.00; // 2€ ingresso + 2€ visita + 3€ lab
+      const trainPerPerson = 6.00;   // 3€ andata + 3€ ritorno
+      const busPerPerson = 4.00;     // 2€ andata + 2€ ritorno
+      const transportPerPerson = trainPerPerson + busPerPerson; // 10,00 €
+
+      const transportPeople = includeTeachersTransport ? (students + teachers) : students;
+
+      const totalMuseum = students * museumPerStudent;
+      const totalTrain = transportPeople * trainPerPerson;
+      const totalBus = transportPeople * busPerPerson;
+
+      const studentsSubtotal = students * (museumPerStudent + transportPerPerson);
+      const teachersSubtotal = includeTeachersTransport ? (teachers * transportPerPerson) : 0;
+      const grandTotal = totalMuseum + totalTrain + totalBus;
+
+      document.getElementById('out-museum').textContent = formatEuroIT(totalMuseum);
+      document.getElementById('sub-museum').textContent = `7,00 € × ${students} ${students === 1 ? 'studente' : 'studenti'}`;
+
+      document.getElementById('out-train').textContent = formatEuroIT(totalTrain);
+      document.getElementById('sub-train').textContent = `6,00 € × ${transportPeople} ${transportPeople === 1 ? 'persona' : 'persone'}`;
+
+      document.getElementById('out-bus').textContent = formatEuroIT(totalBus);
+      document.getElementById('sub-bus').textContent = `4,00 € × ${transportPeople} ${transportPeople === 1 ? 'persona' : 'persone'}`;
+
+      document.getElementById('out-grand-total').textContent = formatEuroIT(grandTotal);
+      document.getElementById('out-breakdown').textContent = includeTeachersTransport
+        ? `${formatEuroIT(studentsSubtotal)} quota studenti + ${formatEuroIT(teachersSubtotal)} trasporti docenti`
+        : `${formatEuroIT(studentsSubtotal)} quota studenti (trasporti docenti esenti)`;
+    }
+
+    /**
+     * Ripristina i valori standard (9 studenti + 2 accompagnatori)
+     */
+    function resetCalculator() {
+      document.getElementById('calc-students').value = 9;
+      document.getElementById('calc-teachers').value = 2;
+      document.getElementById('calc-teachers-transport').checked = true;
+      updateSegreteriaCalc();
+    }
+
+    /**
+     * Copia negli appunti il riepilogo formattato per la segreteria
+     */
+    function copySecretariatSummary() {
+      const students = parseInt(document.getElementById('calc-students').value, 10) || 0;
+      const teachers = parseInt(document.getElementById('calc-teachers').value, 10) || 0;
+      const includeTeachersTransport = document.getElementById('calc-teachers-transport').checked;
+      const transportPeople = includeTeachersTransport ? (students + teachers) : students;
+
+      const totalMuseum = formatEuroIT(students * 7);
+      const totalTrain = formatEuroIT(transportPeople * 6);
+      const totalBus = formatEuroIT(transportPeople * 4);
+      const grandTotal = document.getElementById('out-grand-total').textContent;
+      const breakdown = document.getElementById('out-breakdown').textContent;
+
+      const summaryText = [
+        'VIAGGIO AL MUSEO – IAL TOSCANA MASSA (Classe B.Est - 3° anno)',
+        'Data: 14 Gennaio 2027 | Orario: 08:20 – 13:43',
+        'Destinazione: Civico Museo Archeologico di Camaiore (Palazzo Tori Massoni)',
+        `Partecipanti: ${students} studenti + ${teachers} accompagnatori (Tutor Matteo Palazzi, Prof.ssa Laura Baldini)`,
+        '--------------------------------------------------',
+        `• Totale Museo (7,00 € × ${students} studenti): ${totalMuseum}`,
+        `• Totale Treni A/R (6,00 € × ${transportPeople} persone): ${totalTrain}`,
+        `• Totale Bus A/R (4,00 € × ${transportPeople} persone): ${totalBus}`,
+        '--------------------------------------------------',
+        `TOTALE COMPLESSIVO: ${grandTotal} (${breakdown})`
+      ].join('\n');
+
+      const tempArea = document.createElement('textarea');
+      tempArea.value = summaryText;
+      tempArea.style.position = 'fixed';
+      tempArea.style.opacity = '0';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showCopyFeedback();
+      } catch (err) {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(summaryText).then(showCopyFeedback);
+        }
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    function showCopyFeedback() {
+      const toast = document.getElementById('copy-toast');
+      const btnLabel = document.getElementById('copy-btn-label');
+      const iconDefault = document.getElementById('copy-icon-default');
+      const iconDone = document.getElementById('copy-icon-done');
+
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      btnLabel.textContent = 'Copiato!';
+      iconDefault.classList.add('hidden');
+      iconDone.classList.remove('hidden');
+
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+        btnLabel.textContent = 'Copia riepilogo per segreteria';
+        iconDefault.classList.remove('hidden');
+        iconDone.classList.add('hidden');
+      }, 2500);
+    }
+
+    /**
+     * Sostituzione manuale immagine museo da dispositivo
+     */
+    function handleMuseumPhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const imgEl = document.getElementById('museum-hero-img');
+        const svgFallback = document.getElementById('museum-svg-fallback');
+        imgEl.src = e.target.result;
+        imgEl.classList.remove('hidden');
+        if (svgFallback) svgFallback.classList.add('hidden');
+        document.getElementById('reset-photo-btn').classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetMuseumPhoto() {
+      document.getElementById('museum-photo-input').value = '';
+      const imgEl = document.getElementById('museum-hero-img');
+      const svgFallback = document.getElementById('museum-svg-fallback');
+      imgEl.setAttribute('data-fallback-step', '0');
+      imgEl.src = MUSEUM_PHOTO_URLS[0];
+      imgEl.classList.remove('hidden');
+      if (svgFallback) svgFallback.classList.add('hidden');
+      document.getElementById('reset-photo-btn').classList.add('hidden');
+    }
+
+    // Inizializzazione al caricamento
+    window.addEventListener('DOMContentLoaded', () => {
+      switchTab('panoramica');
+      updateSegreteriaCalc();
+    });
+  </script>
+</body>
+</html>
